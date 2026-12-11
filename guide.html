@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>消防野郎Aチーム 使い方の全体図</title>
+<meta name="description" content="消防点検ソフト「消防野郎Aチーム」の使い方の全体図。準備・現場・仕上げ・AIの流れと各画面でできること。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE: 現場の先輩が図を指して説明する、落ち着いた実務の調子
+   IDEA: 方眼紙に書いた点検の段取り図
+   PICTURE: 準備→現場→仕上げ→AIの4段の全体図。箱を押すと説明が出る
+   COLOUR/TYPE: 白と方眼・墨・ベージュの箱、赤#C13C37は不具合のある所だけ。Zen Kaku Gothic New
+   LAYOUT: 上に図を全幅、下に「案内役の説明」と「確認してほしいこと」の2列 */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#151719);--ink:light-dark(#1d1d1f,#ecebe7);--mute:light-dark(#6b6862,#a19d95);--box:light-dark(#f4efe4,#24272b);--line:light-dark(#cfc8b8,#3d4147);--grid:light-dark(#eef2f6,#1d2023);--red:light-dark(#C13C37,#ff7b72);--sel:light-dark(#1d1d1f,#ecebe7)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "Zen Kaku Gothic New","Hiragino Sans","Yu Gothic",sans-serif;overflow-x:clip;
+ background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:24px 24px}
+.band{padding:clamp(20px,3vw,40px) max(4vw,14px)}
+header{border-left:4px solid var(--red);padding-left:14px;max-width:1240px;margin:0 auto}
+h1{font-size:clamp(26px,3.4vw,38px);line-height:1.15;margin:0 0 6px;font-weight:900;text-wrap:balance}
+.lead{margin:0;color:var(--mute);max-width:70ch}
+figure{margin:0 auto;max-width:1240px;overflow-x:auto}
+svg.map{display:block;width:100%;min-width:760px;height:auto}
+figcaption{font-size:13px;color:var(--mute);margin-top:6px}
+.key{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:13px;color:var(--mute);margin-top:6px}
+.key i{display:inline-block;width:22px;height:12px;border:1.5px solid var(--ink);border-radius:3px;vertical-align:-1px;margin-right:6px}
+.key i.d{border-style:dashed}.key i.r{border-color:var(--red);background:var(--red)}
+.cols{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:28px;max-width:1240px;margin:0 auto}
+@media(max-width:820px){.cols{grid-template-columns:minmax(0,1fr)}}
+.card{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:20px 22px;box-shadow:0 1px 3px rgba(0,0,0,.06)}
+h2{font-size:22px;margin:0 0 4px;line-height:1.3}
+h3{font-size:16px;margin:18px 0 4px}
+.where{font-size:13px;color:var(--mute);margin:0 0 10px}
+.st{display:inline-block;font-size:13px;padding:1px 10px;border-radius:99px;border:1px solid var(--line);margin-left:8px;vertical-align:3px;font-weight:700}
+.st.bad{border-color:var(--red);color:var(--red)}
+.say{border-left:3px solid var(--line);padding:6px 0 6px 14px;margin:10px 0 0}
+.say b{display:block;font-size:13px;color:var(--mute)}
+ul{padding-left:1.2em;margin:4px 0}
+li{margin:4px 0}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 0}
+button{font:inherit;font-size:15px;min-height:44px;padding:0 16px;border-radius:10px;border:1px solid var(--ink);background:var(--bg);color:var(--ink);cursor:pointer}
+button.main{background:var(--ink);color:var(--bg)}
+button:focus-visible,.nd:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.step{font-size:13px;color:var(--mute);align-self:center}
+ol.q{padding-left:1.3em}ol.q li{margin:10px 0}
+small{color:var(--mute);font-size:13px}
+.nd{cursor:pointer}
+.nd rect.b{fill:var(--box);stroke:var(--line);stroke-width:1.5}
+.nd.plan rect.b{fill:var(--bg);stroke:var(--ink);stroke-dasharray:5 4}
+.nd.on rect.b{stroke:var(--sel);stroke-width:3}
+.nd:hover rect.b{stroke:var(--ink)}
+.nd text{fill:var(--ink)}
+.nd .s{fill:var(--mute)}
+.dot{fill:var(--red)}.nw{fill:var(--ink)}.nd .nwt{fill:var(--bg);font-weight:700}
+.lane{fill:var(--ink);opacity:.035}
+.ln{font-weight:700;fill:var(--ink)}
+.lns{fill:var(--mute)}
+.ed{fill:none;stroke:var(--mute);stroke-width:1.6}
+.ed.d{stroke-dasharray:5 4}
+.el{fill:var(--mute);paint-order:stroke;stroke:var(--bg);stroke-width:5px;stroke-linejoin:round}
+.grp{fill:none;stroke:var(--ink);stroke-width:1.2;opacity:.55}
+@media(prefers-reduced-motion:no-preference){.nd rect.b{transition:stroke-width .2s}}
+</style>
+</head>
+<body>
+<div class="band">
+<header>
+ <p style="margin:0 0 10px;font-size:14px"><a href="index.html" style="color:inherit">&larr; 消防野郎Aチーム トップへ</a></p>
+ <h1>消防野郎Aチーム 使い方の全体図</h1>
+ <p class="lead">消防設備点検の一巡りを、準備・現場・仕上げ・AIの4段に並べました。箱を押すと、その画面でできることと次に進む先が出ます。「順に見る」で最初から最後までたどれます。</p>
+</header>
+</div>
+
+<div class="band" style="padding-top:0">
+<figure>
+ <svg class="map" id="map" viewBox="0 0 1250 620" role="img" aria-label="準備の物件登録と配置図・訪問受付から、現場のスマホでの記録と図面での点検、仕上げの点検票PDFと不良管理まで、画面とデータの流れを示す全体図。AIの段は不良文の下書きでつながる。"></svg>
+ <figcaption>実線の箱は使える画面、点線の箱は準備中。「新機能」は2026年12月に加わったもの。開発中のソフトのため、画面や名称は変わることがあります。</figcaption>
+ <div class="key"><span><i></i>使える画面</span><span><i class="d"></i>準備中</span><span><i style="background:var(--ink)"></i>新機能</span></div>
+</figure>
+</div>
+
+<div class="band" style="padding-top:0">
+<div class="cols">
+ <section class="card" id="panel" aria-live="polite"></section>
+ <section class="card">
+  <h2>順に見る</h2>
+  <p class="where">はじめて使う方向けに、点検の一巡りを順番に説明します。</p>
+  <div class="btns"><button id="prev">前へ</button><button class="main" id="next">順に見る</button><span class="step" id="stepno"></span></div>
+  <h3>このソフトの考え方</h3>
+  <ul>
+   <li><b>スマホはメモ帳。</b>物件を開いた時点で全部「良」が入っていて、不良の時だけ写真と一言を残します。</li>
+   <li><b>点検票は事務所のPCが作る。</b>法定の別記様式PDFは、届いた記録からPCで作ります。</li>
+   <li><b>「なぜ」は不良の時だけ。</b>不良が見つかった時に、なぜ命に関わるのかを現場の言葉で出します。</li>
+   <li><b>現場はPC1台とスマホ。</b>同じWi-Fiの中で同期し、クラウドは使いません。</li>
+  </ul>
+  <p><small>2026年12月時点の内容です。</small></p>
+ </section>
+</div>
+</div>
+
+<footer style="max-width:1240px;margin:0 auto;padding:24px max(4vw,14px) 40px;font-size:13px;color:var(--mute);border-top:1px solid var(--line)">
+ <a href="tokushoho.html" style="color:inherit;margin-right:16px">特定商取引法に基づく表記</a><a href="privacy.html" style="color:inherit;margin-right:16px">プライバシーポリシー</a><a href="terms.html" style="color:inherit">利用規約</a><br>&copy; 2026 消防野郎Aチーム
+</footer>
+<script>
+{
+const X=i=>120+i*190, Y=[40,200,360,520], W=160, H=58;
+const N=[
+ // id, col, row, label, sub, plan, new
+ ['data',0,0,'データ取り込み','📥 Excel・PDF',0,0],
+ ['props',1,0,'物件管理','物件サマリー',0,0],
+ ['card',2,0,'現場カルテ','物件ごとの入口',0,0],
+ ['fireplan',3,0,'配置図','🗺️ 図面を描く・取り込む',0,1],
+ ['visit',4,0,'訪問受付','チラシ・Web・お知らせ',0,1],
+ ['portable',0,1,'持ち出しPC','現場ポータブル',0,0],
+ ['hub',1,1,'スマホ連携','LANハブ・QR',0,0],
+ ['memo',2,1,'不良メモ','写真＋音声／文字',0,0],
+ ['room',3,1,'印取り','格子入力・OCR',0,0],
+ ['ocr',4,1,'銘板OCR','消火器を撮るだけ',0,0],
+ ['plancheck',5,1,'図面で点検','タップで✓',0,1],
+ ['review',0,2,'精査','設備ごとに確定',0,0],
+ ['pdf',1,2,'点検票PDF','別記様式・台帳',0,0],
+ ['defects',2,2,'不良管理','写真報告書',0,0],
+ ['history',3,2,'物件履歴','経年アラート',0,0],
+ ['guide',0,3,'案内役AI','準備中',1,0],
+ ['models',1,3,'AIモデル','PCの中で動く',0,0],
+ ['ai',2,3,'AIアシスタント','文章・写真解析',0,0]
+];
+const E=[ // from,to,label,dashed,t
+ ['data','props'],['props','card'],['fireplan','card'],
+ ['card','hub','物件・図面を渡す',0,.5],['portable','hub'],['hub','memo'],
+ ['phone','review','送信',0,.5],['ocr','history','台帳→年数の判定',0,.55],
+ ['review','pdf'],['pdf','defects'],['defects','history'],
+ ['ai','defects','不良文・措置文の下書き',0,.35],
+ ['guide','models',0,1],['models','ai']
+];
+const G={};N.forEach(n=>G[n[0]]={x:X(n[1]),y:Y[n[2]],w:W,h:H});
+G.phone={x:X(2)-10,y:Y[1]-28,w:X(5)+W-X(2)+20,h:H+38};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const lanes=[['準備','事務所PC'],['現場','スマホ・持ち出しPC'],['仕上げ','事務所PC'],['AI','PCの中で動く']];
+let s='<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>';
+lanes.forEach((l,i)=>{const y=Y[i]-(i==1?34:18);s+=`<rect class="lane" x="0" y="${y}" width="1250" height="${i==1?H+48:H+36}" rx="8"/><text class="ln" x="14" y="${Y[i]+24}" font-size="17">${l[0]}</text><text class="lns" x="14" y="${Y[i]+44}" font-size="11">${l[1]}</text>`});
+const p=G.phone;s+=`<rect class="grp" x="${p.x}" y="${p.y}" width="${p.w}" height="${p.h}" rx="12"/><text class="lns" x="${p.x+12}" y="${p.y+16}" font-size="12">スマホ・タブレット＝メモ帳（全部「良」で仮入力、不良だけ残す）</text>`;
+E.forEach(e=>{const a=G[e[0]],b=G[e[1]];let d,lx,ly;
+ if(Math.abs(a.y-b.y)<5&&e[0]!='phone'){const r=b.x>a.x,x1=r?a.x+a.w:a.x,x2=r?b.x:b.x+b.w,y=a.y+H/2;d=`M${x1} ${y}L${x2} ${y}`}
+ else{const dn=b.y>a.y,x1=a.x+a.w/2,y1=dn?a.y+a.h:a.y,x2=b.x+b.w/2,y2=dn?b.y:b.y+b.h,m=(y1+y2)/2;d=`M${x1} ${y1}C${x1} ${m} ${x2} ${m} ${x2} ${y2}`;const t=e[4]||.5,u=1-t;lx=u*u*u*x1+3*u*u*t*x1+3*u*t*t*x2+t*t*t*x2;ly=u*u*u*y1+3*u*u*t*m+3*u*t*t*m+t*t*t*y2}
+ s+=`<path class="ed${e[3]?' d':''}" d="${d}" marker-end="url(#ah)" style="color:var(--mute)"/>`;
+ if(e[2])s+=`<text class="el" x="${lx}" y="${ly+4}" font-size="12" text-anchor="middle">${esc(e[2])}</text>`});
+N.forEach(n=>{const g=G[n[0]];s+=`<g class="nd${n[5]?' plan':''}" data-id="${n[0]}" tabindex="0" role="button" aria-label="${esc(n[3])}"><rect class="b" x="${g.x}" y="${g.y}" width="${W}" height="${H}" rx="10"/><text x="${g.x+14}" y="${g.y+25}" font-size="15" font-weight="700">${esc(n[3])}</text><text class="s" x="${g.x+14}" y="${g.y+45}" font-size="12">${esc(n[4])}</text>${n[6]?`<rect class="nw" x="${g.x+W-52}" y="${g.y+8}" width="44" height="18" rx="9"/><text class="nwt" x="${g.x+W-30}" y="${g.y+21}" font-size="10" text-anchor="middle">新機能</text>`:''}</g>`});
+const map=document.getElementById('map');map.innerHTML=s;
+
+const D={
+ data:{menu:'📥 データ取り込み',what:'これまでのExcel・PDFの点検票から、物件名・所在地・設備構成と過去の点検結果を読み込みます。',next:'読めた物件は「物件管理」に入ります。読めなかった所は空欄のまま残すので、そこだけ手で埋めます。'},
+ props:{menu:'物件管理 ／ 📊 物件サマリー',what:'物件の登録と一覧です。サマリーでは消火器・蓄電池・誘導灯などの交換や耐圧の時期が先に出てきます。',next:'点検する物件を選んで「現場カルテ」へ。'},
+ card:{menu:'現場カルテ',what:'物件ごとの入口です。設備、図面、担当、点検票の作成、経年の対応がまとまっています。',next:'現場へ出る前に、スマホ連携で物件と図面をスマホへ渡します。'},
+ fireplan:{nw:1,menu:'🗺️ 配置図',what:'消防設備の配置図を描いたり取り込んだりします。CADのPDF、スキャンしたPDF、DXF、Jw_cadの図面を階ごとに取り込めます。感知器や消火器の記号を置き、警戒区域の番号を付けられます。',state:'図面の記号は消火器の管理台帳、誘導灯の一覧表、自火報の記録などとつながります。自火報の警戒区域ごとの数は、配置図から点検票へ取り込めます（入れる前に確認します）。',next:'図面は現場カルテから開け、スマホやタブレットにも渡せます。'},
+ visit:{nw:1,menu:'🚪 印取り管理 → 📮 訪問受付',what:'マンションの部屋内点検の在宅調整に使います。チラシ（登録ページのQR付き）、物件専用のWeb登録ページ、掲示用の「点検のお知らせ」をまとめて作れます。',state:'登録で入居者に聞くのは、部屋番号と希望の時間帯・条件（○時まで／○時以降）だけです。埋まった時間帯はページで選べません。届いた登録は部屋一覧と照らし合わせ、人が確認して予定に入れます。',next:'決まった予定で現場を回り、印取りで「済」「不在」を付けます。'},
+ portable:{menu:'💻 PC端末管理 → 🚚 現場ポータブル',what:'現場に持ち出すPCを「持ち出し」に切り替えます。金額や顧客の情報は、持ち出すPCに最初から入れない作りです。配置図も持ち出しセットで運べます。',next:'このPCでスマホ連携のハブを起動します。'},
+ hub:{menu:'📱 スマホ連携',what:'PCで同期用のサーバを起動し、スマホとQRでつなぎます。アプリ（Android）もここから入れられます。同じWi-Fiの中だけで動きます。',next:'スマホで不良メモ・印取り・銘板の撮影・図面での点検をします。'},
+ memo:{menu:'スマホ：不良メモ',what:'物件を開いた時点で全部の設備に「良」が入っています。不良の時だけ、ボタン→写真→一言で終わり。一言は音声でも文字でも残せます（声を出せない場所向けに文字の候補もあります）。',next:'PCへ送ると、事務所の「精査」に届きます。'},
+ room:{menu:'スマホ：印取り（格子入力）',what:'各戸の訪問記録です。部屋のマスをタップで済、長押しで入れなかった理由を選びます。部屋番号の札はカメラで読めます。',next:'送るとPCの「🚪 印取り管理」に入ります。'},
+ ocr:{menu:'スマホ：消火器の銘板',what:'銘板を撮ると、スマホの中で文字を読み取ります。何枚撮っても読めた所を合わせ、食い違う項目は色で知らせ、読めない項目は空欄のまま残します。',next:'送ると消火器の台帳に入り、内部点検・耐圧の時期をPCが判断します。'},
+ plancheck:{nw:1,menu:'スマホ・タブレット：図面',what:'配置図の上で点検します。記号を1回タップで✓、2回タップで台帳や不良を付ける画面が開きます。階ごとに「点検済み ○／○か所」が出ます。',state:'自火報の感知器などの記号からは、その警戒区域の不良をそのまま付けられ、図面にも赤く出ます。✓は点検が終わるまで端末に残るので、数日かけて回る大きな建物にも使えます。',next:'付けた不良は送信して事務所の「精査」へ。'},
+ review:{menu:'設備の画面 → 精査',what:'スマホから届いた結果を、設備ごとに目を通して確定します。ほかの設備がそろうのを待たずに進められます。不良の行はその場で写真が出ます。',next:'確定すると点検票PDFが作れます。'},
+ pdf:{menu:'現場カルテ → 点検票',what:'法定の別記様式の点検票と、管理台帳をPDFで作ります。出来上がりを開いて、その場で直すこともできます。',next:'不良は「不良管理」に残ります。'},
+ defects:{menu:'不良管理 ／ 写真',what:'不良を年をまたいで「未対応／解消」で管理します。写真報告書もここから作ります。',next:'次の点検でも、未対応の不良が先に出てきます。'},
+ history:{menu:'📜 物件履歴',what:'物件の過去の点検結果と経年アラートです。消火器なら、加圧式は製造から3年、蓄圧式は5年で内部点検、10年から耐圧、といった時期を台帳の値から出します。',next:'次の点検は、また「現場カルテ」から始まります。'},
+ guide:{plan:1,menu:'（準備中）',what:'この全体図を指しながら、今どこにいて次に何をするかを説明する案内役を準備しています。',next:''},
+ models:{menu:'（設定でモデルを選ぶ）',what:'AIはこのPCの中で動きます。軽い司令塔のAIが仕事を振り分け、文章を書くAIと写真を見るAIが受け持ちます。PCの性能に合わせてモデルを選べます。',next:''},
+ ai:{menu:'🤖 AIアシスタント',what:'不良の一言メモから、不良内容・措置内容・報告書コメントの下書きを作ります。設備写真の解析や、現場ブリーフィングの下書きもできます。',next:'下書きは最後に必ず人が確認して使います。'}
+};
+const tour=['data','props','card','fireplan','visit','portable','hub','memo','room','ocr','plancheck','review','pdf','defects','history','ai'];
+const name=Object.fromEntries(N.map(n=>[n[0],n[3]]));
+const panel=document.getElementById('panel'),stepno=document.getElementById('stepno');
+let ti=-1;
+function show(id,scroll){
+ const d=D[id];if(!d)return;
+ map.querySelectorAll('.nd').forEach(g=>g.classList.toggle('on',g.dataset.id==id));
+ const tag=d.plan?'<span class="st">準備中</span>':d.nw?'<span class="st">新機能</span>':'';
+ panel.innerHTML=`<h2>${esc(name[id])}${tag}</h2><p class="where">画面：${esc(d.menu)}</p><p>${esc(d.what)}</p>${d.state?`<p>${esc(d.state)}</p>`:''}${d.next?`<h3>次に進む先</h3><p>${esc(d.next)}</p>`:''}`;
+ if(scroll&&innerWidth<820)panel.scrollIntoView({behavior:'smooth',block:'start'});
+}
+function step(k){ti=Math.max(0,Math.min(tour.length-1,ti+k));show(tour[ti],true);stepno.textContent=`${ti+1} / ${tour.length}`;document.getElementById('next').textContent=ti==tour.length-1?'最後です':'次へ'}
+map.addEventListener('click',e=>{const g=e.target.closest('.nd');if(g){ti=tour.indexOf(g.dataset.id);stepno.textContent=ti<0?'':`${ti+1} / ${tour.length}`;show(g.dataset.id,true)}});
+map.addEventListener('keydown',e=>{const g=e.target.closest('.nd');if(g&&(e.key=='Enter'||e.key==' ')){e.preventDefault();g.dispatchEvent(new MouseEvent('click',{bubbles:true}))}});
+document.getElementById('next').onclick=()=>step(1);
+document.getElementById('prev').onclick=()=>step(-1);
+show('card');
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,579 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+
+<title>消防野郎Aチーム｜消防設備点検ソフト｜点検票・別記様式を自動作成</title>
+<meta name="description" content="消防設備点検の記録・点検票（別記様式30種以上）・写真報告書を、PCとスマホで一本化する点検ソフトです。現場はスマホで入力、PCで点検票PDFを自動生成。消火器・自動火災報知設備・スプリンクラー・避難器具・誘導灯まで対応。配置図で点検、各戸訪問の受付にも。試用版を無料でお試しいただけます。">
+<meta name="keywords" content="消防設備点検 ソフト,消防点検 ソフト,点検票 作成,別記様式 自動作成,消防用設備等点検結果報告書,消防設備士 点検 アプリ,点検報告書 ソフト,消火器 点検,自動火災報知設備 点検">
+<link rel="canonical" href="https://den1234git.github.io/shobo/">
+<meta name="robots" content="index,follow">
+
+<!-- OGP / SNS -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="消防野郎Aチーム">
+<meta property="og:title" content="消防野郎Aチーム｜消防設備点検ソフト｜点検票・別記様式を自動作成">
+<meta property="og:description" content="点検の記録・点検票・写真報告書をPCとスマホで一本化。現場はスマホ入力、PCでPDF自動生成。消火器から避難器具まで対応。試用版を無料で。">
+<meta property="og:url" content="https://den1234git.github.io/shobo/">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="消防野郎Aチーム｜消防設備点検ソフト">
+<meta name="twitter:description" content="点検の記録・点検票・写真報告書をPCとスマホで一本化。現場はスマホ入力、PCでPDF自動生成。試用版を無料で。">
+
+<!-- 構造化データ：ソフトウェア -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "消防野郎Aチーム",
+  "applicationCategory": "BusinessApplication",
+  "applicationSubCategory": "消防設備点検ソフト",
+  "operatingSystem": "Windows 10, Windows 11",
+  "description": "消防設備点検の記録・点検票（別記様式30種以上）・写真報告書をPCとスマホで一本化する点検支援ソフト。現場はスマホで入力し、PCで点検票PDFを自動生成します。配置図での点検、各戸訪問の受付にも対応。",
+  "inLanguage": "ja",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "JPY",
+    "description": "試用版（無料）"
+  }
+}
+</script>
+<!-- 構造化データ：よくある質問 -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {"@type":"Question","name":"対応している点検票（別記様式）は何種類ですか？","acceptedAnswer":{"@type":"Answer","text":"消火器・自動火災報知設備・スプリンクラー・避難器具・誘導灯・消防用水など、別記様式30種以上の点検票をワンクリックでPDF出力できます。"}},
+    {"@type":"Question","name":"点検票PDFを作るのに外部ソフトは必要ですか？","acceptedAnswer":{"@type":"Answer","text":"必要ありません。点検票・写真報告書のPDFは、外部の変換ソフトを使わず本ソフト単体で生成します。"}},
+    {"@type":"Question","name":"スマートフォンは対応していますか？","acceptedAnswer":{"@type":"Answer","text":"Androidスマートフォンに対応しています（iPhoneは使えません）。現場ではスマホで入力し、同じWi-Fi上のPCへその場で同期します。"}},
+    {"@type":"Question","name":"試用版はありますか？","acceptedAnswer":{"@type":"Answer","text":"無料の試用版をご用意しています。ダウンロードして、見本の物件データでそのままお試しいただけます。"}}
+  ]
+}
+</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Old+Mincho:wght@500;700;900&family=Zen+Kaku+Gothic+New:wght@400;500;700;900&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+
+<style>
+  :root{
+    --ink:#1B1712; --ink-soft:#5B5448; --paper:#EDEAE1; --surface:#F8F6F0;
+    --surface-2:#F1EEE4; --line:#D6D0C1; --red:#A81F1B; --red-deep:#7C1512;
+    --green:#0E6B45; --amber:#A9791F; --focus:#1B1712;
+    --font-display:"Zen Old Mincho","Hiragino Mincho ProN","Yu Mincho",serif;
+    --font-body:"Zen Kaku Gothic New","Hiragino Kaku Gothic ProN","Yu Gothic",sans-serif;
+    --font-mono:"JetBrains Mono",ui-monospace,"SFMono-Regular",Menlo,monospace;
+  }
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]){
+      --ink:#EFEAE0; --ink-soft:#B7AF9F; --paper:#161310; --surface:#201B15;
+      --surface-2:#251F18; --line:#3B3327; --red:#D93B32; --red-deep:#B32C24;
+      --green:#34C384; --amber:#DDAE5C; --focus:#EFEAE0;
+    }
+  }
+  :root[data-theme="dark"]{
+    --ink:#EFEAE0; --ink-soft:#B7AF9F; --paper:#161310; --surface:#201B15;
+    --surface-2:#251F18; --line:#3B3327; --red:#D93B32; --red-deep:#B32C24;
+    --green:#34C384; --amber:#DDAE5C; --focus:#EFEAE0;
+  }
+
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0; background:var(--paper); color:var(--ink); font-family:var(--font-body);
+    font-size:16px; line-height:1.75; -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3{font-family:var(--font-display); font-weight:700; text-wrap:balance; margin:0;}
+  p{margin:0;}
+  a{color:inherit;}
+  ::selection{background:var(--red); color:var(--surface);}
+  :focus-visible{outline:2px solid var(--focus); outline-offset:3px;}
+  img{max-width:100%;}
+  .mono{font-family:var(--font-mono);}
+  .visually-hidden{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0;}
+
+  section{padding-inline:clamp(20px,6vw,56px); padding-block:clamp(48px,8vw,88px);}
+  .wrap{max-width:1180px; margin-inline:auto;}
+
+  header.site{
+    position:sticky; top:0; z-index:20;
+    display:flex; align-items:center; justify-content:space-between; gap:16px;
+    padding-inline:clamp(20px,6vw,56px); padding-block:14px;
+    background:color-mix(in srgb, var(--paper) 88%, transparent);
+    backdrop-filter:blur(8px); border-bottom:1px solid var(--line);
+  }
+  .brand{display:flex; align-items:center; gap:10px; text-decoration:none; color:var(--ink);}
+  .brand-mark{
+    width:34px; height:34px; border-radius:50%; border:2px solid var(--red);
+    display:flex; align-items:center; justify-content:center; flex:none;
+    color:var(--red); font-family:var(--font-mono); font-weight:700; font-size:13px;
+  }
+  .brand-name{font-family:var(--font-display); font-weight:700; font-size:1.05rem; letter-spacing:.02em; white-space:nowrap;}
+  nav.site-nav{display:flex; align-items:center; gap:clamp(10px,2vw,28px); font-size:.86rem; flex-wrap:wrap; justify-content:flex-end; min-width:0;}
+  @media (max-width:900px){ nav.site-nav a:not(.btn):not([href="#download"]){display:none;} }
+  nav.site-nav a{text-decoration:none; color:var(--ink-soft); white-space:nowrap;}
+  nav.site-nav a:hover{color:var(--red);}
+  .btn{
+    display:inline-flex; align-items:center; gap:8px; border-radius:3px; font-size:.88rem;
+    padding:10px 20px; text-decoration:none; font-weight:700; border:1px solid transparent;
+    transition:transform .15s ease, background .15s ease, border-color .15s ease;
+  }
+  @media (prefers-reduced-motion: reduce){ .btn{transition:none;} }
+  .btn-primary{background:var(--red); color:#fff;}
+  .btn-primary:hover{transform:translateY(-1px); background:var(--red-deep);}
+  .btn-ghost{border-color:var(--line); color:var(--ink);}
+  .btn-ghost:hover{border-color:var(--ink-soft);}
+
+  .hero{
+    position:relative; overflow:clip;
+    background:
+      repeating-linear-gradient(0deg, color-mix(in srgb, var(--line) 55%, transparent) 0 1px, transparent 1px 64px),
+      repeating-linear-gradient(90deg, color-mix(in srgb, var(--line) 55%, transparent) 0 1px, transparent 1px 64px),
+      var(--paper);
+  }
+  .hero .wrap{
+    display:grid; grid-template-columns:1.15fr .85fr; gap:clamp(24px,5vw,64px); align-items:center;
+  }
+  @media (max-width:820px){ .hero .wrap{grid-template-columns:1fr;} }
+  .eyebrow{
+    display:inline-flex; align-items:center; gap:8px; font-family:var(--font-mono);
+    font-size:.74rem; letter-spacing:.08em; color:var(--red); border:1px solid var(--line);
+    background:var(--surface); padding:6px 12px 6px 8px; border-radius:2px;
+  }
+  .eyebrow::before{content:""; width:7px; height:7px; border-radius:50%; background:var(--red); flex:none;}
+  .hero h1{font-size:clamp(2.3rem,5.6vw,4rem); line-height:1.22; margin-top:18px;}
+  .hero h1 em{color:var(--red); font-style:normal;}
+  .hero p.lede{margin-top:22px; max-width:46ch; color:var(--ink-soft); font-size:1.05rem;}
+  .hero .cta-row{display:flex; flex-wrap:wrap; gap:14px; margin-top:32px;}
+  .hero .chips{display:flex; flex-wrap:wrap; gap:8px; margin-top:34px;}
+  .chip{
+    font-size:.78rem; padding:5px 11px; border:1px solid var(--line); border-radius:999px;
+    color:var(--ink-soft); background:var(--surface);
+  }
+
+  .hero-art{display:flex; flex-direction:column; align-items:center; gap:26px;}
+  .stamp{
+    width:min(200px,46vw); aspect-ratio:1; border-radius:50%; position:relative; flex:none;
+    border:5px solid var(--red); color:var(--red); display:flex; align-items:center; justify-content:center;
+    animation:stampdown .55s cubic-bezier(.2,1.4,.4,1) both; animation-delay:.1s;
+  }
+  @media (prefers-reduced-motion: reduce){ .stamp{animation:none;} }
+  @keyframes stampdown{
+    0%{transform:rotate(-14deg) scale(1.5);}
+    70%{transform:rotate(-7deg) scale(.94);}
+    100%{transform:rotate(-7deg) scale(1);}
+  }
+  .stamp::before{
+    content:""; position:absolute; inset:9px; border-radius:50%; border:1.5px solid var(--red);
+  }
+  .stamp span{
+    writing-mode:vertical-rl; font-family:var(--font-display); font-weight:700;
+    font-size:clamp(1.15rem,3vw,1.5rem); letter-spacing:.14em;
+  }
+  .tag-card{
+    width:min(300px,86vw); background:var(--surface); border:1px solid var(--line);
+    border-radius:4px; padding:18px 20px 20px; position:relative; box-shadow:0 10px 30px -18px rgba(0,0,0,.4);
+  }
+  .tag-card::before{
+    content:""; position:absolute; top:14px; left:14px; width:14px; height:14px; border-radius:50%;
+    background:var(--paper); border:1.5px solid var(--line);
+  }
+  .tag-card .tc-head{
+    display:flex; justify-content:space-between; align-items:baseline; padding-left:26px;
+    font-family:var(--font-mono); font-size:.7rem; color:var(--ink-soft); letter-spacing:.05em;
+  }
+  .tag-card h4{font-size:1rem; margin:10px 0 12px; padding-left:26px;}
+  .tc-row{display:flex; justify-content:space-between; font-size:.84rem; padding:7px 0 7px 26px; border-top:1px dashed var(--line);}
+  .tc-row span:last-child{font-family:var(--font-mono); font-weight:600;}
+  .tc-pass{color:var(--green); font-weight:700;}
+  .tc-note{font-size:.68rem; color:var(--ink-soft); margin-top:10px; padding-left:26px;}
+
+  .ledger{border-block:1px solid var(--line); background:var(--surface-2);}
+  .ledger .wrap{display:grid; grid-template-columns:repeat(auto-fit,minmax(170px,1fr)); gap:0;}
+  .ledger-item{padding:22px 20px; border-left:1px solid var(--line); text-align:left;}
+  .ledger-item:first-child{border-left:none;}
+  @media (max-width:640px){ .ledger-item{border-left:none; border-top:1px solid var(--line);} .ledger-item:first-child{border-top:none;} }
+  .ledger-item .num{font-family:var(--font-mono); font-size:1.7rem; font-weight:700; color:var(--red);}
+  .ledger-item .lbl{font-size:.8rem; color:var(--ink-soft); margin-top:4px;}
+
+  .sec-head{max-width:56ch; margin-bottom:clamp(28px,4vw,48px);}
+  .sec-head .eyebrow{margin-bottom:14px;}
+  .sec-head h2{font-size:clamp(1.6rem,3.4vw,2.3rem);}
+  .sec-head p{color:var(--ink-soft); margin-top:14px; font-size:1rem;}
+
+  .features{background:var(--surface);}
+  .grid-features{display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:14px;}
+  .feat{
+    position:relative; background:var(--paper); border:1px solid var(--line); border-radius:4px;
+    padding:22px 20px 20px 30px; transition:transform .15s ease, box-shadow .15s ease;
+  }
+  @media (prefers-reduced-motion: reduce){ .feat{transition:none;} }
+  .feat:hover{transform:translateY(-3px); box-shadow:0 14px 28px -20px rgba(0,0,0,.5);}
+  .feat::before{
+    content:""; position:absolute; top:16px; left:12px; width:11px; height:11px; border-radius:50%;
+    background:var(--surface); border:1.5px solid var(--line);
+  }
+  .feat .fno{font-family:var(--font-mono); font-size:.72rem; color:var(--red); letter-spacing:.05em;}
+  .feat h3{font-size:1.06rem; margin:8px 0 8px; font-family:var(--font-body); font-weight:700;}
+  .feat p{font-size:.88rem; color:var(--ink-soft);}
+
+  .flow{background:var(--paper);}
+  .flow-row{display:grid; grid-template-columns:repeat(4,1fr); gap:0; position:relative; counter-reset:step;}
+  @media (max-width:820px){ .flow-row{grid-template-columns:1fr; gap:28px;} }
+  .flow-row::before{content:""; position:absolute; top:23px; left:0; right:0; height:1px; background:var(--line);}
+  @media (max-width:820px){ .flow-row::before{display:none;} }
+  .flow-step{position:relative; padding-inline:16px; text-align:left;}
+  .flow-step:first-child{padding-left:0;}
+  .flow-num{
+    counter-increment:step; width:46px; height:46px; border-radius:50%; background:var(--paper);
+    border:1.5px solid var(--red); color:var(--red); font-family:var(--font-mono); font-weight:700;
+    display:flex; align-items:center; justify-content:center; font-size:.9rem; position:relative; z-index:1;
+  }
+  .flow-num::before{content: counter(step, decimal-leading-zero);}
+  .flow-step h4{font-size:.98rem; margin:16px 0 8px;}
+  .flow-step p{font-size:.84rem; color:var(--ink-soft);}
+  .flow-note{margin-top:34px; font-size:.78rem; color:var(--ink-soft); font-family:var(--font-mono);}
+
+  .audience{background:var(--surface-2);}
+  .aud-grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:16px;}
+  .aud-card{
+    background:var(--surface); border:1px solid var(--line); border-radius:4px; padding:22px;
+    display:flex; gap:14px; align-items:flex-start;
+  }
+  .aud-icon{flex:none; width:30px; height:30px; margin-top:2px;}
+  .aud-card p{font-size:.92rem; color:var(--ink);}
+
+  .download{background:var(--surface);}
+  .dl-grid{display:grid; grid-template-columns:1.1fr .9fr; gap:clamp(20px,4vw,48px); align-items:start;}
+  @media (max-width:820px){ .dl-grid{grid-template-columns:1fr;} }
+  .dl-steps{list-style:none; margin:0; padding:0; display:grid; gap:14px; counter-reset:dl;}
+  .dl-steps li{
+    counter-increment:dl; position:relative; padding:14px 16px 14px 56px; min-width:0;
+    background:var(--paper); border:1px solid var(--line); border-radius:4px; font-size:.92rem;
+  }
+  .dl-steps li::before{
+    content:counter(dl); position:absolute; left:14px; top:14px; width:28px; height:28px; border-radius:50%;
+    border:1.5px solid var(--red); color:var(--red); font-family:var(--font-mono); font-weight:700; font-size:.82rem;
+    display:flex; align-items:center; justify-content:center;
+  }
+  .dl-steps b{display:block; margin-bottom:2px;}
+  .dl-steps span{color:var(--ink-soft); font-size:.86rem;}
+  .dl-card{background:var(--paper); border:1px solid var(--line); border-radius:4px; padding:22px; display:grid; gap:14px;}
+  .dl-card .btn{justify-content:center; font-size:1rem; padding:14px 20px;}
+  .dl-meta{font-family:var(--font-mono); font-size:.78rem; color:var(--ink-soft);}
+  .dl-req{margin:0; padding-left:1.1em; font-size:.86rem; color:var(--ink-soft); display:grid; gap:4px;}
+  .dl-note{font-size:.8rem; color:var(--ink-soft); border-top:1px dashed var(--line); padding-top:12px;}
+
+  .faq{background:var(--paper);}
+  .faq-list{display:grid; gap:12px; max-width:860px;}
+  .faq-item{background:var(--surface); border:1px solid var(--line); border-radius:4px; padding:18px 20px;}
+  .faq-item h3{font-size:1rem; font-family:var(--font-body); font-weight:700; margin-bottom:8px;}
+  .faq-item p{font-size:.9rem; color:var(--ink-soft);}
+
+  .cta-final{background:var(--ink); color:var(--paper); position:relative; overflow:clip;}
+  .cta-final .wrap{text-align:center; display:flex; flex-direction:column; align-items:center; gap:22px;}
+  .cta-final h2{color:var(--paper); font-size:clamp(1.7rem,4vw,2.6rem);}
+  .cta-final p{color:color-mix(in srgb, var(--paper) 70%, transparent); max-width:48ch;}
+  .cta-final .cta-row{display:flex; gap:14px; flex-wrap:wrap; justify-content:center;}
+  .cta-final .btn-ghost{border-color:color-mix(in srgb, var(--paper) 40%, transparent); color:var(--paper);}
+
+  footer.site{
+    padding-inline:clamp(20px,6vw,56px); padding-block:32px; border-top:1px solid var(--line);
+    display:flex; flex-wrap:wrap; gap:16px; justify-content:space-between; align-items:center;
+    font-size:.8rem; color:var(--ink-soft);
+  }
+  footer.site a{color:inherit;}
+  footer.site .legal a{margin-right:14px; white-space:nowrap;}
+  footer.site .brand-name{font-size:.92rem;}
+</style>
+</head>
+<body>
+
+<header class="site">
+  <a href="#top" class="brand">
+    <span class="brand-mark">検</span>
+    <span class="brand-name">消防野郎Aチーム</span>
+  </a>
+  <nav class="site-nav">
+    <a href="#features">機能</a>
+    <a href="#flow">導入の流れ</a>
+    <a href="#audience">こんな方に</a>
+    <a href="#faq">よくある質問</a>
+    <a href="#download">ダウンロード</a>
+    <a href="#contact" class="btn btn-primary">お問い合わせ</a>
+  </nav>
+</header>
+
+<main>
+<section class="hero" id="top">
+  <div class="wrap">
+    <div>
+      <span class="eyebrow mono">消防用設備等 点検支援ソフトウェア</span>
+      <h1>点検票は、<br>もう<em>手で書かない。</em></h1>
+      <p class="lede">
+        消火器から自動火災報知設備、スプリンクラー、避難器具まで。点検の記録、配置図、写真報告書、
+        現場スタッフとのやり取り——紙とExcelに散らばっていた仕事を、
+        1台のソフトに一本化する消防設備点検ソフトです。
+      </p>
+      <div class="cta-row">
+        <a href="#download" class="btn btn-primary">試用版をダウンロード</a>
+        <a href="#features" class="btn btn-ghost">機能を見る</a>
+      </div>
+      <div class="chips">
+        <span class="chip">消火設備</span>
+        <span class="chip">警報設備</span>
+        <span class="chip">避難設備</span>
+        <span class="chip">消防用水</span>
+        <span class="chip">消火活動上必要な施設</span>
+        <span class="chip">パッケージ型等</span>
+      </div>
+    </div>
+    <div class="hero-art">
+      <div class="stamp"><span>点検済</span></div>
+      <div class="tag-card">
+        <div class="tc-head"><span>点検票 No.0842</span><span>SAMPLE</span></div>
+        <h4>サンプル物件（見本）</h4>
+        <div class="tc-row"><span>設備区分</span><span>自動火災報知設備</span></div>
+        <div class="tc-row"><span>判定</span><span class="tc-pass">良</span></div>
+        <div class="tc-row"><span>次回点検</span><span>2027-03</span></div>
+        <p class="tc-note">※出力される点検票のイメージ（見本データ）</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="ledger">
+  <div class="wrap">
+    <div class="ledger-item"><div class="num mono">30<span style="font-size:1rem;">種以上</span></div><div class="lbl">別記様式の自動生成に対応</div></div>
+    <div class="ledger-item"><div class="num mono">6<span style="font-size:1rem;">分類</span></div><div class="lbl">消火設備〜パッケージ型まで設備を整理</div></div>
+    <div class="ledger-item"><div class="num mono">0<span style="font-size:1rem;">円</span></div><div class="lbl">点検票PDFの生成に外部ソフト費用は不要</div></div>
+    <div class="ledger-item"><div class="num mono">1<span style="font-size:1rem;">本化</span></div><div class="lbl">記録・写真・報告書がひとつに</div></div>
+  </div>
+</div>
+
+<section class="features" id="features">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow mono">機能一覧</span>
+      <h2>現場から報告書まで、ひとつのソフトで。</h2>
+      <p>点検の入口から、消防長への報告に使う書類の出口まで。実務でつまずきやすい工程を、ひとつずつ潰しています。</p>
+    </div>
+    <div class="grid-features">
+      <div class="feat">
+        <div class="fno">No.01</div>
+        <h3>別記様式 自動生成</h3>
+        <p>消火器・自動火災報知設備・スプリンクラー・避難器具・誘導灯・消防用水など、30種以上の点検票をワンクリックでPDF出力。</p>
+      </div>
+      <div class="feat">
+        <div class="fno">No.02</div>
+        <h3>写真報告書（自社書式）</h3>
+        <p>不良・施工前後の写真を名称・作業状況つきで自動レイアウト。別記様式に載らない証拠写真を、体裁を整えて提出できます。</p>
+      </div>
+      <div class="feat">
+        <div class="fno">No.03</div>
+        <h3>スマホ現場入力</h3>
+        <p>現場ではスマホで入力するだけ。同じLAN上のPCへその場で同期され、二重入力・写し間違いがなくなります。</p>
+      </div>
+      <div class="feat">
+        <div class="fno">No.04</div>
+        <h3>印取り表（各戸訪問記録）</h3>
+        <p>集合住宅の巡回結果を部屋番号順に自動整理。誰が・いつ・どの部屋を回ったかを、実施／未実施／未入居で記録します。</p>
+      </div>
+      <div class="feat">
+        <div class="fno">No.05</div>
+        <h3>銘板の読み取り</h3>
+        <p>消火器や機器の銘板を撮影すると、型式や製造年を読み取って登録フォームに下書きします。読み取った値は、登録の前にご確認ください。読み取りはPC（Windows）で行います。</p>
+      </div>
+      <div class="feat">
+        <div class="fno">No.06</div>
+        <h3>経年劣化アラート</h3>
+        <p>消火器・誘導灯・蓄電池などの交換推奨時期や、耐圧試験の時期を、現場カルテと発注リストに表示します。「気づいたら期限切れ」を防ぎます。</p>
+      </div>
+      <div class="feat">
+        <div class="fno">No.07</div>
+        <h3>持ち出しPCモード</h3>
+        <p>現場に持ち出すPCには、その日回る物件のデータだけを載せます。金額や顧客の個人情報は物理的に持ち出しません。</p>
+      </div>
+      <div class="feat">
+        <div class="fno">No.08</div>
+        <h3>QRでの物件引き渡し</h3>
+        <p>応援スタッフには、必要な設備・部屋の情報だけをQRコードで受け渡し。渡しすぎない、渡し忘れない。</p>
+      </div>
+      <div class="feat">
+        <div class="fno">No.09</div>
+        <h3>PDFはソフト単体で生成</h3>
+        <p>点検票・写真報告書のPDFは、外部の変換ソフトを使わずソフト単体で作成。追加のインストール作業が要りません。</p>
+      </div>
+      <div class="feat">
+        <div class="fno">No.10</div>
+        <h3>発注リストの自動集約</h3>
+        <p>交換が必要な部品・消耗品を物件をまたいで集計。まとめて発注できる形にして提示します。</p>
+      </div>
+      <div class="feat">
+        <div class="fno">No.11</div>
+        <h3>複数PC・ライセンス管理</h3>
+        <p>事務所PC・持ち出しPC・スマホを役割ごとに管理。台数の登録状況をいつでも確認できます。</p>
+      </div>
+      <div class="feat">
+        <div class="fno">No.12 ・ 新機能</div>
+        <h3>配置図で点検</h3>
+        <p>CAD・PDF・DXF・Jw_cad の図面を階ごとに取り込み、消火器や感知器の位置を記号で配置。スマホ・タブレットでは記号をタップするだけで点検結果を記録でき、台帳ともつながります。</p>
+      </div>
+      <div class="feat">
+        <div class="fno">No.13 ・ 新機能</div>
+        <h3>訪問受付（お知らせ・チラシ）</h3>
+        <p>集合住宅の各戸訪問に。掲示用の「点検のお知らせ」や、物件名・点検日を差し込んだQR付きチラシをまとめて作成。巡回前の告知や不在時の案内を、手書きなしで用意できます。</p>
+      </div>
+      <div class="feat">
+        <div class="fno">No.14 ・ 新機能</div>
+        <h3>印刷パック</h3>
+        <p>現場カルテから、点検票・報告書・お知らせなど必要な書類をまとめて1回で印刷・PDF化。物件ごとに出すものを、1つのパックにして出力します。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="flow" id="flow">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow mono">導入の流れ</span>
+      <h2>点検の1サイクルを、そのまま置き換える。</h2>
+      <p>消防法が定める点検・報告のサイクルに沿って、今の業務フローの上にそのまま乗せられます。</p>
+    </div>
+    <div class="flow-row">
+      <div class="flow-step">
+        <div class="flow-num"></div>
+        <h4>点検・記録</h4>
+        <p>機器点検（6か月に1回）・総合点検（1年に1回）の実施結果をその場で入力。</p>
+      </div>
+      <div class="flow-step">
+        <div class="flow-num"></div>
+        <h4>写真</h4>
+        <p>不良箇所はその場で撮影し、一言を添えて残す。</p>
+      </div>
+      <div class="flow-step">
+        <div class="flow-num"></div>
+        <h4>書類を自動生成</h4>
+        <p>点検票・報告書・写真報告書をPDFで自動作成。手直しは最小限に。</p>
+      </div>
+      <div class="flow-step">
+        <div class="flow-num"></div>
+        <h4>消防長へ報告</h4>
+        <p>特定防火対象物は1年に1回、非特定防火対象物は3年に1回の報告に、そのまま使える書式で。</p>
+      </div>
+    </div>
+    <p class="flow-note">※点検・報告の周期は消防法令に基づく一般的な基準です。対象物の区分により異なります。</p>
+  </div>
+</section>
+
+<section class="audience" id="audience">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow mono">こんな方に</span>
+      <h2>思い当たる工程が、ひとつでもあれば。</h2>
+    </div>
+    <div class="aud-grid">
+      <div class="aud-card">
+        <svg class="aud-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M7 12h10M7 7h10M7 17h6"/></svg>
+        <p>点検報告書の作成に、毎年まとまった時間を取られている</p>
+      </div>
+      <div class="aud-card">
+        <svg class="aud-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 19h16M6 15V7l6-3 6 3v8"/></svg>
+        <p>複数物件・複数設備の点検スケジュールを紙やExcelで管理している</p>
+      </div>
+      <div class="aud-card">
+        <svg class="aud-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 3v6M12 21v-6M4.2 7.8l4.2 2.4M15.6 13.8l4.2 2.4M19.8 7.8l-4.2 2.4M8.4 13.8l-4.2 2.4"/></svg>
+        <p>現場での記録とPCへの入力、二重に手間がかかっている</p>
+      </div>
+      <div class="aud-card">
+        <svg class="aud-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 2 4 6v6c0 5 4 8.5 8 10 4-1.5 8-5 8-10V6z"/></svg>
+        <p>応援スタッフに、物件情報をどこまで渡すか毎回迷っている</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="download" id="download">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow mono">試用版ダウンロード</span>
+      <h2>まずは触って、気になった所を教えてください。</h2>
+      <p>ZIPには鍵がかかっています。鍵は、お渡しした方に別にお伝えしています。</p>
+    </div>
+    <div class="dl-grid">
+      <ol class="dl-steps">
+        <li><b>ZIPをダウンロード</b><span>右の「ダウンロード」を押すとGoogleドライブが開きます。「ファイルをプレビューできませんでした」と出ますが、その下の「ダウンロード」を押してください。続けて「ウイルススキャンを実行できません」と出たら、そのままダウンロードして大丈夫です。</span></li>
+        <li><b>鍵を入れて展開</b><span>ZIPを右クリック →「すべて展開」→ お伝えした鍵を入れます。</span></li>
+        <li><b>インストール</b><span>出てきたファイルを開きます。「WindowsによってPCが保護されました」と出たら、「詳細情報」→「実行」で進めてください（試用版のため署名をしていません）。</span></li>
+        <li><b>見本の物件で試す</b><span>ソフトを開くと「テスト物件サンプルビル」が入っています。中身はすべて見本です。</span></li>
+        <li><b>スマホをつなぐ</b><span>ソフトの「スマホ連携」画面に出るQRをスマホで読むとアプリが入ります。アプリを開いて「PCに繋ぐ」を押し、同じ画面のQRを読みます。</span></li>
+      </ol>
+      <div class="dl-card">
+        <a class="btn btn-primary" href="https://drive.google.com/file/d/1F6kbRz7mC-uHsdvn-0lxav401XbxemM3/view?usp=sharing" target="_blank" rel="noopener">ダウンロード（Googleドライブ）</a>
+        <div class="dl-meta">消防野郎Aチーム-試用版-2026-12-11.zip ・ 437.6 MB</div>
+        <ul class="dl-req">
+          <li>PC：Windows 10 / 11（64bit）</li>
+          <li>スマホ：Android（iPhoneは使えません）</li>
+          <li>PCとスマホを同じWi-Fiにつなぎます</li>
+        </ul>
+        <p class="dl-note">試用版です。使っていて止まった所、迷った所、面倒だった所を、そのまま教えてもらえると助かります。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="faq" id="faq">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow mono">よくある質問</span>
+      <h2>導入の前に、よく聞かれること。</h2>
+    </div>
+    <div class="faq-list">
+      <div class="faq-item">
+        <h3>対応している点検票（別記様式）は何種類ですか？</h3>
+        <p>消火器・自動火災報知設備・スプリンクラー・避難器具・誘導灯・消防用水など、別記様式30種以上の点検票をワンクリックでPDF出力できます。</p>
+      </div>
+      <div class="faq-item">
+        <h3>点検票PDFを作るのに外部ソフトは必要ですか？</h3>
+        <p>必要ありません。点検票・写真報告書のPDFは、外部の変換ソフトを使わず本ソフト単体で生成します。追加のインストール作業もいりません。</p>
+      </div>
+      <div class="faq-item">
+        <h3>スマートフォンは対応していますか？</h3>
+        <p>Androidスマートフォンに対応しています（iPhoneは使えません）。現場ではスマホで入力し、同じWi-Fi上のPCへその場で同期します。</p>
+      </div>
+      <div class="faq-item">
+        <h3>試用版はありますか？</h3>
+        <p>無料の試用版をご用意しています。ダウンロードして、見本の物件データでそのままお試しいただけます。気になった所をお知らせいただければ、改善に役立てます。</p>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<section class="cta-final" id="contact">
+  <div class="wrap">
+    <span class="eyebrow mono" style="border-color:color-mix(in srgb, var(--paper) 30%, transparent); background:transparent; color:var(--paper);">お問い合わせ</span>
+    <h2>点検票づくりを、今年で最後にしませんか。</h2>
+    <p>導入のご相談、対応設備の確認、デモのご依頼など、お気軽にお問い合わせください。</p>
+    <div class="cta-row">
+      <a href="mailto:den1234sin5678@gmail.com" class="btn btn-primary">メールで問い合わせる</a>
+      <a href="#features" class="btn btn-ghost">機能を見る</a>
+    </div>
+  </div>
+</section>
+
+<footer class="site">
+  <span class="brand-name mono">消防野郎Aチーム</span>
+  <span class="legal">
+    <a href="tokushoho.html">特定商取引法に基づく表記</a>
+    <a href="privacy.html">プライバシーポリシー</a>
+    <a href="terms.html">利用規約</a>
+  </span>
+  <span>&copy; 2026 消防野郎Aチーム</span>
+</footer>
+
+</body>
+</html>

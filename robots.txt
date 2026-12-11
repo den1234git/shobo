@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://den1234git.github.io/shobo/sitemap.xml
